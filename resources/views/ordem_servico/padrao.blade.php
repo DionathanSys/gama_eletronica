@@ -106,7 +106,12 @@
 
       @foreach ($itens as $item)
         <li class="flex flex-row font-normal text-sm">
-          <p class="basis-3/4">{{$item->servico->nome}}</p>
+          <div class="basis-3/4 break-words">
+            <p>{{$item->servico->nome}}</p>
+            @if (filled($item->observacao))
+              <p class="text-[10px] italic whitespace-pre-line">Obs.: {{$item->observacao}}</p>
+            @endif
+          </div>
           <p class="basis-1/4">{{$item->quantidade}} Un(s)</p>
           <p class="basis-1/4">{{'R$ '.number_format($item->valor_unitario, 2, '.', ',')}}</p>
           <p class="basis-1/4">{{'R$ '.number_format($item->valor_total, 2, '.', ',')}}</p>
